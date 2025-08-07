@@ -35,7 +35,7 @@ Use the "none" value for content that cannot be rated at all.
 </RATING>
 
 <FORMAT>
-The final result containing only the numerical score value HAVE to be put inside a `RESULT`\
+The final result containing only the rating value, HAVE to be put inside a `RESULT`\
  xml tag within the result i.e. `<RESULT>good</RESULT>`.
 </FORMAT>
 """  # noqa: E501
@@ -86,4 +86,4 @@ async def coverage_evaluator(
         )
 
     else:
-        raise ValueError("Invalid evaluator result:\n%s", completion)
+        raise ValueError(f"Invalid evaluator result:\n{completion}")
