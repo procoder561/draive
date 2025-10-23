@@ -2,6 +2,7 @@ from typing import Any, Protocol, runtime_checkable
 
 from haiway import Meta, MetaValues
 
+from draive.guardrails.types import GuardrailsException
 from draive.multimodal import MultimodalContent
 
 __all__ = (
@@ -10,7 +11,12 @@ __all__ = (
 )
 
 
-class GuardrailsQualityException(Exception):
+class GuardrailsQualityException(GuardrailsException):
+    __slots__ = (
+        "content",
+        "reason",
+    )
+
     def __init__(
         self,
         *args: object,
@@ -18,10 +24,9 @@ class GuardrailsQualityException(Exception):
         content: MultimodalContent,
         meta: Meta | MetaValues | None = None,
     ) -> None:
-        super().__init__(*args)
+        super().__init__(*args, meta=meta)
         self.reason: str = reason
         self.content: MultimodalContent = content
-        self.meta: Meta = Meta.of(meta)
 
 
 @runtime_checkable
